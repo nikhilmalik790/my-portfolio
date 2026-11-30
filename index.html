@@ -38,6 +38,8 @@
             <circle cx="12" cy="12" r="4"/>
             <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
           </svg>
+          <span class="theme-blind" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></span>
+          <span class="theme-cord" aria-hidden="true"></span>
         </button>
         <button class="menu-btn" id="menuBtn" aria-label="Menu">
           <span></span><span></span><span></span>
@@ -54,7 +56,10 @@
 
   <!-- TOP BANNER: avatar + background word only -->
   <section class="banner" id="home">
-    <div class="banner-bg-text" aria-hidden="true"><span>P</span><span>O</span><span>R</span><span>T</span><span>F</span><span>O</span><span>L</span><span>I</span><span>O</span></div>
+    <div class="banner-bg-text" aria-hidden="true">
+      <span class="banner-name"><span>NIKHIL</span> <span>MALIK</span></span>
+      <!-- <span class="banner-caption">PORTFOLIO</span> -->
+    </div>
 
     <div class="banner-avatars">
       <!-- avatars rise from inside the banner; their bottoms sit on the banner's bottom edge -->
@@ -187,14 +192,22 @@
             <span class="pcard-num">01</span>
             <div class="pcard-links">
               <a href="https://github.com/nikhilmalik790/_PaisaPilot_" target="_blank" rel="noopener" title="Code" aria-label="PaisaPilot source code">
-                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                <span class="project-link-arrows" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M7 5h12v12"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M7 5h12v12"/></svg>
+                </span>
               </a>
             </div>
           </div>
-          <h3>PaisaPilot</h3>
-          <p>PaisaPilot is a business finance workspace for managing customers, 
+          <details class="project-book">
+            <summary aria-label="PaisaPilot project details"><span class="book-cover-front" aria-hidden="true">PaisaPilot</span><span class="book-cover-back" aria-hidden="true"><span>Description</span></span></summary>
+            <div class="book-spread">
+              <h3>Description</h3>
+              <p>PaisaPilot is a business finance workspace for managing customers,
             creating invoices, tracking payments and expenses, and scheduling bill reminders.
              It includes analytics, PDF invoices, and CSV exports. Built with Next.js and Supabase.</p>
+            </div>
+          </details>
         </article>
 
         <article class="pcard">
@@ -204,15 +217,23 @@
               <!-- <a href="#" target="_blank" title="Live">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
               </a> -->
-              <a href="https://github.com/nikhilmalik790/bike_app" target="_blank" title="Code">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              <a href="https://github.com/nikhilmalik790/bike_app" target="_blank" title="Code" aria-label="Bike_app source code">
+                <span class="project-link-arrows" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M7 5h12v12"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M7 5h12v12"/></svg>
+                </span>
               </a>
             </div>
           </div>
-          <h3>Bike_app</h3>
-          <p>BikeZone is a beginner-friendly Django web project that showcases popular bike brands and models.
+          <details class="project-book">
+            <summary aria-label="Bike_app project details"><span class="book-cover-front" aria-hidden="true">Bike_app</span><span class="book-cover-back" aria-hidden="true"><span>Description</span></span></summary>
+            <div class="book-spread">
+              <h3>Description</h3>
+              <p>BikeZone is a beginner-friendly Django web project that showcases popular bike brands and models.
              It features user registration/login, company pages, bike model details with images, and access control to ensure only logged-in users can explore models.
              Designed with a clean UI and background styling for visual appeal.</p>
+            </div>
+          </details>
           <div class="pcard-tags">
             <span>Python</span><span>Git</span>
           </div>
@@ -225,13 +246,21 @@
               <!-- <a href="#" target="_blank" title="Live">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
               </a> -->
-              <a href="https://github.com/nikhilmalik790/MovieRecommendation-WatchX" target="_blank" title="Code">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              <a href="https://github.com/nikhilmalik790/MovieRecommendation-WatchX" target="_blank" title="Code" aria-label="MovieRecommendation-WatchX source code">
+                <span class="project-link-arrows" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M7 5h12v12"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M7 5h12v12"/></svg>
+                </span>
               </a>
             </div>
           </div>
-          <h3>MovieRecommendation-WatchX</h3>
-          <p>A movie recommendation web application built to explore movie data, discover trending titles, and provide users with a seamless movie browsing experience.</p>
+          <details class="project-book">
+            <summary aria-label="MovieRecommendation-WatchX project details"><span class="book-cover-front" aria-hidden="true">MovieRecommendation-WatchX</span><span class="book-cover-back" aria-hidden="true"><span>Description</span></span></summary>
+            <div class="book-spread">
+              <h3>Description</h3>
+              <p>A movie recommendation web application built to explore movie data, discover trending titles, and provide users with a seamless movie browsing experience.</p>
+            </div>
+          </details>
           <div class="pcard-tags">
             <span>HTML</span><span>CSS</span><span>Python</span>
           </div>
@@ -244,13 +273,21 @@
               <!-- <a href="#" target="_blank" title="Live">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
               </a> -->
-              <a href="https://github.com/nikhilmalik790/Helphub" target="_blank" title="Code">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              <a href="https://github.com/nikhilmalik790/Helphub" target="_blank" title="Code" aria-label="Helphub source code">
+                <span class="project-link-arrows" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M7 5h12v12"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M7 5h12v12"/></svg>
+                </span>
               </a>
             </div>
           </div>
-          <h3>Helphub</h3>
-          <p>A support-focused web platform designed to connect people with the help and assistance they need through a simple and user-friendly experience.</p>
+          <details class="project-book">
+            <summary aria-label="Helphub project details"><span class="book-cover-front" aria-hidden="true">Helphub</span><span class="book-cover-back" aria-hidden="true"><span>Description</span></span></summary>
+            <div class="book-spread">
+              <h3>Description</h3>
+              <p>A support-focused web platform designed to connect people with the help and assistance they need through a simple and user-friendly experience.</p>
+            </div>
+          </details>
           <div class="pcard-tags">
             <span>HTML</span><span>CSS</span><span>Python</span>
           </div>

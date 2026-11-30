@@ -5,7 +5,7 @@
 /* ---- PARTICLE CANVAS ---- */
 const canvas = document.getElementById('bgCanvas');
 const ctx = canvas.getContext('2d');
-let W, H, particles = [], mouse = { x: -9999, y: -9999 };
+let W, H, particles = [];
 
 function resize() {
   W = canvas.width  = window.innerWidth;
@@ -13,7 +13,6 @@ function resize() {
 }
 resize();
 window.addEventListener('resize', resize, { passive: true });
-window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
 
 class Particle {
   constructor() { this.reset(true); }
@@ -27,13 +26,6 @@ class Particle {
     this.color = Math.random() > 0.6 ? '#1D4A35' : '#F2462E';
   }
   update() {
-    // subtle mouse repulsion
-    const dx = this.x - mouse.x, dy = this.y - mouse.y;
-    const dist = Math.sqrt(dx*dx + dy*dy);
-    if (dist < 120) {
-      this.x += (dx / dist) * 0.6;
-      this.y += (dy / dist) * 0.6;
-    }
     this.x += this.vx;
     this.y += this.vy;
     if (this.y < -10 || this.x < -10 || this.x > W + 10) this.reset(false);
@@ -121,6 +113,22 @@ function setTheme(dark) {
 setTheme(themeRoot.dataset.theme === 'dark');
 
 themeToggle.addEventListener('click', async event => {
+  if (themeToggle.animate && !reducedMotion.matches) {
+    themeToggle.querySelector('.theme-cord').animate([
+      { transform: 'scaleY(1)' },
+      { transform: 'scaleY(1.75)', offset: 0.25 },
+      { transform: 'scaleY(1)' }
+    ], { duration: 360, easing: 'ease-out' });
+
+    themeToggle.querySelectorAll('.theme-blind > span').forEach((slat, index) => {
+      slat.animate([
+        { opacity: 0, transform: 'scaleY(0)' },
+        { opacity: 1, transform: 'scaleY(1)', offset: 0.4 },
+        { opacity: 0, transform: 'scaleY(0)' }
+      ], { duration: 220, delay: 55 + index * 24, easing: 'ease-in-out' });
+    });
+  }
+
   const dark = themeToggle.getAttribute('aria-pressed') !== 'true';
   themeToggle.setAttribute('aria-pressed', String(dark));
   try {

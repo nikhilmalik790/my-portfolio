@@ -54,18 +54,39 @@ html { scroll-behavior: smooth; }
 
 .nav-controls { display: flex; align-items: center; gap: 0.75rem; }
 .theme-toggle {
+  position: relative;
   display: grid; place-items: center;
-  width: 44px; height: 44px;
-  border: 1px solid var(--line); border-radius: 50%;
+  width: 48px; height: 44px;
+  border: 1px solid var(--line); border-radius: 12px;
   background: var(--surface); color: var(--ink);
+  box-shadow: 0 3px 0 var(--line);
   cursor: pointer;
+  view-transition-name: theme-control;
 }
 .theme-toggle:hover { border-color: var(--ink); }
 .theme-toggle:focus-visible { outline: 2px solid var(--tomato); outline-offset: 3px; }
-.theme-toggle svg { width: 20px; height: 20px; }
-.theme-toggle .theme-sun,
-[data-theme="dark"] .theme-toggle .theme-moon { display: none; }
+.theme-toggle svg { grid-area: 1 / 1; width: 20px; height: 20px; }
+.theme-toggle .theme-sun, [data-theme="dark"] .theme-toggle .theme-moon { display: none; }
 [data-theme="dark"] .theme-toggle .theme-sun { display: block; }
+.theme-blind {
+  position: absolute; inset: 0;
+  display: grid; grid-template-rows: repeat(6, 1fr);
+  overflow: hidden; border-radius: inherit; pointer-events: none;
+}
+.theme-blind > span { background: var(--forest); opacity: 0; }
+.theme-cord {
+  position: absolute; top: 100%; left: calc(50% - 1px);
+  width: 2px; height: 9px;
+  background: var(--ink); transform-origin: top;
+  pointer-events: none;
+}
+.theme-cord::after {
+  content: ''; position: absolute; bottom: -3px; left: -2px;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--tomato);
+}
+html.ink-transition::view-transition-group(theme-control),
+html.ink-transition::view-transition-new(theme-control) { animation: none; }
+html.ink-transition::view-transition-old(theme-control) { display: none; }
 
 [data-theme="dark"] #navbar.scrolled { background: rgba(20,28,24,0.94); }
 [data-theme="dark"] .mobile-menu { background: rgba(20,28,24,0.98); }
@@ -201,9 +222,9 @@ body {
   position: absolute;
   top: 1.2cqi;
   left: 2.5cqi; right: 2.5cqi;
-  display: flex; justify-content: space-between; align-items: flex-start;
+  display: grid; justify-items: center; gap: 0.8rem;
   font-family: var(--font-head);
-  font-size: 17.2cqi;
+  font-size: 14.5cqi;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 0.8;
@@ -212,10 +233,20 @@ body {
   -webkit-text-stroke: 1.2px rgba(29,74,53,0.30);
   pointer-events: none; user-select: none;
   z-index: 0;
-  opacity: 0;
-  animation: fadeIn 1.6s var(--ease) 0.2s forwards;
 }
-.banner-bg-text span { display: inline-block; }
+.banner-name > span { display: inline-block; animation: banner-lettering 1s var(--ease) both; }
+.banner-name > span + span { animation-delay: 0.12s; }
+.banner-caption {
+  font-size: clamp(0.65rem, 1.1cqi, 0.9rem);
+  letter-spacing: 0.4em;
+  color: var(--ink);
+  -webkit-text-stroke: 0;
+  animation: banner-lettering 0.7s var(--ease) 0.25s both;
+}
+@keyframes banner-lettering {
+  from { opacity: 0; transform: translateY(28%); clip-path: inset(0 0 100%); }
+  to { opacity: 1; transform: none; clip-path: inset(-10% -10%); }
+}
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
 /* two avatars side by side, bottoms aligned to the banner's bottom edge */
@@ -561,7 +592,96 @@ body {
 }
 .pcard-links a:hover {
   background: var(--forest); color: var(--oat); border-color: var(--forest);
-  transform: rotate(-12deg) scale(1.08);
+}
+.pcard-links a:focus-visible { outline: 2px solid var(--tomato); outline-offset: 3px; }
+.project-link-arrows { width: 16px; height: 16px; display: grid; overflow: hidden; }
+.project-link-arrows svg { grid-area: 1 / 1; width: 100%; transition: transform 0.4s var(--ease); }
+.project-link-arrows svg + svg { transform: translate(-105%, 105%); }
+.pcard-links a:is(:hover, :focus-visible) svg:first-child { transform: translate(105%, -105%); }
+.pcard-links a:is(:hover, :focus-visible) svg + svg { transform: none; }
+
+.project-book {
+  --book-left: 40%;
+  --book-height: 12rem;
+  position: relative;
+  flex: 0 0 auto;
+  height: var(--book-height);
+  perspective: 850px;
+}
+.project-book summary {
+  position: absolute; inset: 0 0 0 var(--book-left);
+  z-index: 1;
+  display: block;
+  list-style: none;
+  cursor: pointer;
+  transform: translateX(calc(var(--book-left) / -2)) rotateY(-14deg);
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 0.75s var(--ease);
+}
+.project-book summary::-webkit-details-marker { display: none; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-book:not([open]) summary:hover {
+    transform: translateX(calc(var(--book-left) / -2)) rotateY(-25deg);
+  }
+}
+.project-book[open] summary { transform: rotateY(-176deg) scaleX(0.666667); }
+.project-book summary:focus-visible { outline: 2px solid var(--tomato); outline-offset: 3px; }
+.book-cover-front, .book-cover-back {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0.65rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+  backface-visibility: hidden;
+}
+.book-cover-front {
+  border: 1px solid var(--line);
+  border-left: 7px solid var(--forest);
+  border-radius: 5px 10px 10px 5px;
+  background: var(--oat); color: var(--forest);
+  box-shadow: 3px 2px 0 var(--oat-light), 6px 4px 0 var(--oat-deep), 9px 6px 0 var(--line);
+  font: 700 clamp(0.95rem, 1.4vw, 1.2rem)/1.25 var(--font-head);
+}
+.book-cover-front::after {
+  content: '';
+  position: absolute;
+  bottom: 0.8rem; left: 0.8rem;
+  width: 1.05rem; height: 3px;
+  border-radius: 2px;
+  background: var(--tomato);
+}
+.book-cover-back {
+  transform: rotateY(180deg);
+  border-radius: 9px 0 0 9px;
+  border-right: 1px solid var(--line);
+  background: var(--oat-light);
+  color: var(--ink);
+  font: 700 1rem/1.25 var(--font-head);
+}
+.book-cover-back > span { transform: scaleX(1.5); }
+.book-spread {
+  margin-left: var(--book-left);
+  height: var(--book-height);
+  overflow-y: auto;
+  padding: 0.85rem clamp(0.55rem, 1.2vw, 0.9rem);
+  border-radius: 0 9px 9px 0;
+  background: var(--oat-light);
+  box-shadow: 3px 4px 0 var(--line);
+  overflow-wrap: anywhere;
+}
+.book-spread > h3 {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner-name > span, .banner-caption { animation: none; }
+  .theme-toggle, .theme-toggle svg, .project-link-arrows svg,
+  .project-book summary { transition: none; }
 }
 .pcard h3 {
   font-family: var(--font-head); font-size: 1.25rem; font-weight: 600;
