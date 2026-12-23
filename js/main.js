@@ -248,6 +248,32 @@ window.addEventListener('scroll', () => {
   });
 }, { passive: true });
 
+/* ---- PROJECT BOOK PAGES ---- */
+document.querySelectorAll('.book-spread').forEach(spread => {
+  const pages = Array.from(spread.querySelectorAll('.book-page'));
+  const pagination = spread.querySelector('.book-pagination');
+  const pageCount = pagination.querySelector('.book-page-count');
+  const previous = pagination.querySelector('[data-book-step="-1"]');
+  const next = pagination.querySelector('[data-book-step="1"]');
+  let current = 0;
+
+  function showPage(index) {
+    if (index < 0 || index >= pages.length) return;
+    pages[current].classList.remove('is-current');
+    current = index;
+    pages[current].classList.add('is-current');
+    pageCount.textContent = `Page ${current + 1} of ${pages.length}`;
+    previous.setAttribute('aria-disabled', String(current === 0));
+    next.setAttribute('aria-disabled', String(current === pages.length - 1));
+  }
+
+  showPage(0);
+  spread.classList.add('is-paginated');
+  pagination.hidden = false;
+  previous.addEventListener('click', () => showPage(current - 1));
+  next.addEventListener('click', () => showPage(current + 1));
+});
+
 /* ---- FOOTER YEAR ---- */
 const yr = document.getElementById('yr');
 if (yr) yr.textContent = new Date().getFullYear();

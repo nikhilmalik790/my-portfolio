@@ -601,10 +601,10 @@ body {
 
 .project-book {
   --book-left: 40%;
-  --book-height: 12rem;
+  --book-height: 16rem;
   position: relative;
   flex: 0 0 auto;
-  height: var(--book-height);
+  min-height: var(--book-height);
   perspective: 850px;
 }
 .project-book summary {
@@ -661,20 +661,38 @@ body {
 .book-cover-back > span { transform: scaleX(1.5); }
 .book-spread {
   margin-left: var(--book-left);
-  height: var(--book-height);
-  overflow-y: auto;
+  min-height: var(--book-height);
+  display: grid;
+  grid-template-rows: 1fr auto;
   padding: 0.85rem clamp(0.55rem, 1.2vw, 0.9rem);
   border-radius: 0 9px 9px 0;
   background: var(--oat-light);
   box-shadow: 3px 4px 0 var(--line);
   overflow-wrap: anywhere;
 }
-.book-spread > h3 {
-  position: absolute;
-  width: 1px; height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+.book-spread.is-paginated .book-pages { display: grid; }
+.book-spread.is-paginated .book-page { grid-area: 1 / 1; }
+.book-spread.is-paginated .book-page:not(.is-current) { visibility: hidden; }
+.book-page + .book-page { margin-top: 0.8rem; }
+.book-spread.is-paginated .book-page { margin-top: 0; }
+.project-book .book-page h3 { font-size: 1rem; margin-bottom: 0.4rem; }
+.project-book .book-page p { line-height: 1.5; }
+.book-pagination { padding-top: 0.55rem; border-top: 1px solid var(--line); margin-top: 0.65rem; }
+.book-page-count { display: block; font-size: 0.75rem; color: var(--ink); }
+.book-page-buttons { display: flex; justify-content: space-between; gap: 0.2rem; }
+.book-page-buttons button {
+  min-height: 44px;
+  padding: 0.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 600 0.75rem var(--font-body);
+  cursor: pointer;
+}
+.book-page-buttons button[aria-disabled="true"] { opacity: 0.5; cursor: default; }
+.book-page-buttons button:focus-visible { outline: 2px solid var(--tomato); outline-offset: -2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .project-book[open] .book-page.is-current { animation: fadeIn 0.25s var(--ease); }
 }
 
 @media (prefers-reduced-motion: reduce) {
