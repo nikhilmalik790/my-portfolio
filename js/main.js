@@ -190,7 +190,7 @@ themeToggle.addEventListener('click', async event => {
       });
 
       themeRoot.animate(frames, {
-        duration: 950,
+        duration: 1190,
         easing: 'cubic-bezier(0.42, 0.06, 0.35, 1)',
         pseudoElement: '::view-transition-new(root)'
       });
